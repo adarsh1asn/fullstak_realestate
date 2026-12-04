@@ -15,6 +15,14 @@ export default function Explorer({ initial, initialFilters = {}, autoNearMe = fa
   const [data, setData] = useState(initial);
   const [page, setPage] = useState(1);
   const [error, setError] = useState('');
+  const [mobileView, setMobileView] = useState(autoNearMe ? 'map' : 'list');
+
+  useEffect(() => {
+    if (mobileView === 'map') {
+      const id = setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
+      return () => clearTimeout(id);
+    }
+  }, [mobileView]);
 
   const run = useCallback(async () => {
     const qs = new URLSearchParams({ ...filters, ...geo, page, limit: 12 });
@@ -62,8 +70,29 @@ export default function Explorer({ initial, initialFilters = {}, autoNearMe = fa
       <FilterPanel filters={filters} onChange={set} onSave={saveSearch} hasGeo={Object.keys(geo).length > 0} onClear={clearGeo} />
       {error && <p className="form-error" role="alert">{error}</p>}
 
+      <div className="mobile-view-tabs" role="tablist" aria-label="Results view">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mobileView === 'list'}
+          className={mobileView === 'list' ? '' : 'alt'}
+          onClick={() => setMobileView('list')}
+        >
+          List ({data.total || 0})
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mobileView === 'map'}
+          className={mobileView === 'map' ? '' : 'alt'}
+          onClick={() => setMobileView('map')}
+        >
+          Map
+        </button>
+      </div>
+
       <div className="split">
-        <div>
+        <div className={mobileView === 'map' ? 'is-hidden-mobile' : ''}>
           <p className="results-count">{data.total || 0} properties found</p>
           <div className="grid">
             {(data.items || []).map((property) => <PropertyCard key={property._id} property={property} />)}
@@ -75,7 +104,9 @@ export default function Explorer({ initial, initialFilters = {}, autoNearMe = fa
             <button className="alt" disabled={page >= totalPages} onClick={() => setPage(page + 1)}>Next</button>
           </div>
         </div>
-        <MapView items={data.items || []} geo={geo} autoNearMe={autoNearMe} onGeo={applyGeo} onClearGeo={clearGeo} />
+        <div className={mobileView === 'list' ? 'is-hidden-mobile' : ''}>
+          <MapView items={data.items || []} geo={geo} autoNearMe={autoNearMe} onGeo={applyGeo} onClearGeo={clearGeo} />
+        </div>
       </div>
     </>
   );

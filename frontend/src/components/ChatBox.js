@@ -64,8 +64,8 @@ export default function ChatBox({ propertyId, conversationId }) {
         {messages.map((m) => <div key={m._id} className={String(m.sender) === user?.id ? 'me' : ''}>{m.text}</div>)}
         <small>{typing}</small>
       </div>
-      <form onSubmit={send} className="row" style={{ marginTop: 8 }}>
-        <input style={{ flex: 1 }} value={text} onChange={(e) => { setText(e.target.value); socket.current?.emit('typing', convoId); }} placeholder="Type a message" />
+      <form onSubmit={send} className="chat-form">
+        <input value={text} onChange={(e) => { setText(e.target.value); socket.current?.emit('typing', convoId); }} placeholder="Type a message" />
         <button>Send</button>
       </form>
     </div>

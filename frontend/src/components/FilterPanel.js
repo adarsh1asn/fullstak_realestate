@@ -1,7 +1,7 @@
 export default function FilterPanel({ filters, onChange, onSave, onClear, hasGeo }) {
   return (
     <div className="filter-panel">
-      <input aria-label="Search keywords" placeholder="Keyword or address" value={filters.q || ''} onChange={onChange('q')} />
+      <input className="filter-search" aria-label="Search keywords" placeholder="Keyword or address" value={filters.q || ''} onChange={onChange('q')} />
       <input aria-label="City" placeholder="City" value={filters.city || ''} onChange={onChange('city')} />
       <select aria-label="Listing type" value={filters.listingType || ''} onChange={onChange('listingType')}>
         <option value="">Buy &amp; Rent</option>

@@ -11,6 +11,12 @@ export const metadata = {
   description: 'Search verified properties on a map by city, price, BHK and more.',
 };
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#18323f',
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
